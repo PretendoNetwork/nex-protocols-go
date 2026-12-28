@@ -8,7 +8,7 @@ import (
 	"github.com/PretendoNetwork/nex-go/v2/types"
 )
 
-// IPLocation is a type with the IPToLocation protocol
+// IPLocation contains basic information about a user's IP address
 type IPLocation struct {
 	types.Structure
 	IPStart        types.UInt32

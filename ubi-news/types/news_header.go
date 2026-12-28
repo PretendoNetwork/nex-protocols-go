@@ -8,7 +8,7 @@ import (
 	"github.com/PretendoNetwork/nex-go/v2/types"
 )
 
-// NewsHeader is a type with the UbiNews protocol
+// NewsHeader contains metadata about a NewsMessage
 type NewsHeader struct {
 	types.Structure
 	ID              types.UInt32

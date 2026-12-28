@@ -9,7 +9,7 @@ import (
 	notification_types "github.com/PretendoNetwork/nex-protocols-go/v2/notifications/types"
 )
 
-// TimedNotification is a type with the OfflineGameNotifications protocol
+// TimedNotification contains a NotificationEvent with a creation timestamp
 type TimedNotification struct {
 	types.Structure
 	Timestamp    types.DateTime
@@ -30,7 +30,7 @@ func (tn TimedNotification) WriteTo(writable types.Writable) {
 	writable.Write(content)
 }
 
-// ExtractFrom extracts the TimedNotificatoin from the given readable
+// ExtractFrom extracts the TimedNotification from the given readable
 func (tn *TimedNotification) ExtractFrom(readable types.Readable) error {
 	if err := tn.ExtractHeaderFrom(readable); err != nil {
 		return fmt.Errorf("failed to extract TimedNotification header. %s", err.Error())

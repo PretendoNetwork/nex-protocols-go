@@ -63,7 +63,7 @@ func (protocol *Protocol) HandlePacket(packet nex.PacketInterface) {
 	case MethodGetAllClientSettings:
 		protocol.handleGetAllClientSettings(packet)
 	default:
-		errMessage := fmt.Sprintf("Unsupported Client Settings method ID: %#v\n", message.MethodID)
+		errMessage := fmt.Sprintf("Unsupported ClientSettings method ID: %#v\n", message.MethodID)
 		err := nex.NewError(nex.ResultCodes.Core.NotImplemented, errMessage)
 
 		globals.RespondError(packet, ProtocolID, err)
